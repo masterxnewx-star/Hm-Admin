@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HM Admin Panel</title>
+    <style>
+        body { background: #0a0a0a; color: #fff; font-family: sans-serif; padding: 20px; }
+        input { padding: 10px; background: #1a1a1a; color: #fff; border: 1px solid #c00; border-radius: 5px; width: 200px; }
+        button { padding: 10px 20px; background: #c00; color: #fff; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        table { margin-top: 20px; border-collapse: collapse; width: 300px; }
+        th, td { padding: 10px; border: 1px solid #333; text-align: left; }
+        .delete { background: #333; color: #f00; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>HM Whitelist Admin</h1>
+    <input type="text" id="nameInput" placeholder="Username...">
+    <button onclick="addUser()">Add User</button>
+    <table id="userTable">
+        <tr><th>Username</th><th>Action</th></tr>
+    </table>
+    <script>
+        const API = "https://api.github.com/repos/YOUR_USER/hm-admin/contents/whitelist.json";
+        const TOKEN = "ghp_YOUR_TOKEN";
+        
+        async function loadUsers() {
+            const res = await fetch(API, { headers: { Authorization: "Bearer " + TOKEN } });
+            const data = await res.json();
+            const users = JSON.parse(atob(data.content));
+            const table = document.getElementById("userTable");
+            table.innerHTML = "<tr><th>Username</th><th>Action</th></tr>";
+            users.forEach(u => {
+                table.innerHTML += `<tr><td>${u}</td><td><span class="delete" onclick="deleteUser('${u}')">Delete</span></td></tr>`;
+            });
+        }
+        
+        async function addUser() {
+            const name = document.getElementById("nameInput").value;
+            if (!name) return;
+            // ... add logic
+            loadUsers();
+        }
+        
+        async function deleteUser(name) {
+            // ... delete logic
+            loadUsers();
+        }
+        
+        loadUsers();
+    </script>
+</body>
+</html>
